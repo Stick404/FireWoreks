@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -50,16 +51,22 @@ public class FireWorekItem extends Item {
     public void appendHoverText(ItemStack itemStack, TooltipContext tooltipContext, TooltipDisplay tooltipDisplay, Consumer<Component> consumer, TooltipFlag tooltipFlag) {
         var data = itemStack.get(FIREWOREK_COMPONANT);
         if (data == null) return;
-        consumer.accept(Component.literal("Resin Count: " + data.clumpCount()).withStyle(ChatFormatting.GOLD));
-        consumer.accept(Component.literal("Firework flight duration: " + data.firework().get(DataComponents.FIREWORKS).flightDuration()).withStyle(ChatFormatting.RED));
-        HashMap<ResourceLocation, Integer> map = new HashMap<>();
+        consumer.accept(Component.translatable("hover.fireworeks.count").append("" + data.clumpCount()).withStyle(ChatFormatting.GOLD));
+        consumer.accept(Component.translatable("hover.fireworeks.firework").append("" + data.firework().get(DataComponents.FIREWORKS).flightDuration()).withStyle(ChatFormatting.RED)); //
+        HashMap<Component, Integer> map = new HashMap<>();
         for (var ore : data.ores()) {
-            map.compute(ore, (a, b) -> {if (b == null) return 1; else return b+1;});
+            map.compute(Component.translatable("block." + ore.toLanguageKey()), (a, b) -> {if (b == null) return 1; else return b+1;});
         }
-        StringBuilder builder = new StringBuilder();
+
+        MutableComponent builder = Component.translatable("hover.fireworeks.ores");
+        int count = 0;
         for (var ore : map.entrySet()) {
-            builder.append(ore.getValue()).append("x ").append(ore.getKey()).append(", ");
+            builder.append("" +ore.getValue()).append("x ").append(ore.getKey()); //(ore.getValue()).append("x ").append(ore.getKey()).append(", ");
+            if (count != map.size() -1) {
+                builder.append(", ");
+            }
+            count++;
         }
-        consumer.accept(Component.literal("Ores: " + builder.substring(0, builder.length()-2)).withStyle(ChatFormatting.AQUA));
+        consumer.accept(builder.withStyle(ChatFormatting.AQUA));
     }
 }

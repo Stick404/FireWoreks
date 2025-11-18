@@ -1,3 +1,6 @@
 {
-  "item.fireworeks.ore_launcher": "Ore Launcher"
+  "item.fireworeks.ore_launcher": "Ore Launcher",
+  "hover.fireworeks.count": "Resin Count: ",
+  "hover.fireworeks.firework": "Flight Duration: ",
+  "hover.fireworeks.ores": "Ores Contained: "
 }

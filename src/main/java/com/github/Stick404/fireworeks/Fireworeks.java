@@ -8,15 +8,12 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
-import net.minecraft.core.dispenser.ProjectileDispenseBehavior;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
@@ -43,24 +40,24 @@ public class Fireworeks implements ModInitializer {
             EntityType.Builder.<FireWorekEntity>of(FireWorekEntity::new, MobCategory.MISC).noLootTable().sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, "ore_launcher"))));
 
-    public static final FireWorekItem REGISTERED_ITEM = jankyItemRegister();
+    public static final FireWorekItem REGISTERED_ITEM = registerFireWorek();
 
     public static final DataComponentType<FireWorekRecipe.ItemsGotten> FIREWOREK_COMPONANT = Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, "fireworeks_data"),
             DataComponentType.<FireWorekRecipe.ItemsGotten>builder().persistent(CODEC).build());
 
     @Override
     public void onInitialize() {
-        DispenserBlock.registerBehavior(REGISTERED_ITEM, new FireWorekBehavor());
+        DispenserBlock.registerBehavior(REGISTERED_ITEM, new FireWorekBehavior());
     }
 
-    private static FireWorekItem jankyItemRegister(){
+    private static FireWorekItem registerFireWorek(){
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MODID, "ore_launcher"));
         var item = new FireWorekItem(new Item.Properties().setId(itemKey));
         Registry.register(BuiltInRegistries.ITEM, itemKey, item);
         return item;
     }
 
-    private static final class FireWorekBehavor extends DefaultDispenseItemBehavior {
+    private static final class FireWorekBehavior extends DefaultDispenseItemBehavior {
         @Override
         public ItemStack execute(BlockSource blockSource, ItemStack itemStack) {
             if (itemStack.is(REGISTERED_ITEM)) {
@@ -69,7 +66,7 @@ public class Fireworeks implements ModInitializer {
                     Level level = blockSource.level();
                     Vec3 vec3 = blockSource.pos().getCenter();
                     Direction direction = blockSource.state().getValue(DispenserBlock.FACING);
-                    level.addFreshEntity(new FireWorekEntity(level, vec3.x + (double)direction.getStepX() * 0.15, vec3.y + (double)direction.getStepY() * 0.15, vec3.z + (double)direction.getStepZ() * 0.15, itemStack));
+                    level.addFreshEntity(new FireWorekEntity(level, vec3.x + direction.getStepX() * 0.15, vec3.y + direction.getStepY() * 0.15, vec3.z + direction.getStepZ() * 0.15, itemStack));
 
                     itemStack.shrink(1);
                 }
