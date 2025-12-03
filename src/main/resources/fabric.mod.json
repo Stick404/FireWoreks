@@ -7,7 +7,7 @@
   "authors": [],
   "contact": {},
   "license": "MIT",
-  "icon": "assets/fireworeks/icon.png",
+  "icon": "assets/fireworeks/FirewOrekIcon.png",
   "environment": "*",
   "entrypoints": {
     "fabric-datagen": [

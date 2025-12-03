@@ -43,7 +43,7 @@ public class FireWorekItem extends Item {
         Vec3 vec3 = useOnContext.getClickLocation();
         Direction direction = useOnContext.getClickedFace();
         level.addFreshEntity(new FireWorekEntity(level, vec3.x + (double)direction.getStepX() * 0.15, vec3.y + (double)direction.getStepY() * 0.15, vec3.z + (double)direction.getStepZ() * 0.15, itemStack));
-
+        stack.shrink(1);
         return InteractionResult.SUCCESS;
     }
 

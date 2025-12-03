@@ -1,5 +1,6 @@
 package com.github.Stick404.fireworeks;
 
+import net.minecraft.client.color.item.Firework;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -60,12 +61,14 @@ public class FireWorekEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(ValueInput valueInput) {
-
+        this.life = valueInput.getIntOr("life", 0);
+        this.lifetime = valueInput.getIntOr("lifetime", 50);
     }
 
     @Override
     protected void addAdditionalSaveData(ValueOutput valueOutput) {
-
+        valueOutput.putInt("life", this.life);
+        valueOutput.putInt("lifetime", this.lifetime);
     }
 
     private void explode(ServerLevel serverLevel) {
@@ -92,7 +95,6 @@ public class FireWorekEntity extends Entity {
                     itemEntity.setDefaultPickUpDelay();
                     this.level().addFreshEntity(itemEntity);
                 });
-
             }
         }
         this.discard();
@@ -138,5 +140,10 @@ public class FireWorekEntity extends Entity {
     @Override
     public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float f) {
         return false;
+    }
+
+    @Override
+    public boolean save(ValueOutput valueOutput) {
+        return true;
     }
 }

@@ -35,7 +35,7 @@ public class Fireworeks implements ModInitializer {
             Codec.list(ResourceLocation.CODEC).fieldOf("ores").forGetter(FireWorekRecipe.ItemsGotten::ores)
     ).apply(builder, FireWorekRecipe.ItemsGotten::new));
 
-    public static final EntityType<FireWorekEntity> FIREWOREK_ROCKET = Registry.<EntityType<FireWorekEntity>>register(BuiltInRegistries.ENTITY_TYPE,
+    public static final EntityType<FireWorekEntity> FIREWOREK_ROCKET = Registry.register(BuiltInRegistries.ENTITY_TYPE,
             ResourceLocation.fromNamespaceAndPath(MODID, "firework_rocket").toString(),
             EntityType.Builder.<FireWorekEntity>of(FireWorekEntity::new, MobCategory.MISC).noLootTable().sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(MODID, "ore_launcher"))));
